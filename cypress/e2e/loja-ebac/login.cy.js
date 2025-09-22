@@ -15,7 +15,7 @@ describe('Funcionalidade: Login', () => {
         cy.get('#username').type('leow.teste@teste.com.br')
         cy.get('#password').type('teste@123')
         cy.get('.woocommerce-form > .button').click()
-        cy.get('.woocommerce-MyAccount-content > :nth-child(2)').should('contain', 'Olá, leow.teste (não é leow.teste? Sair)')
+        cy.get('.woocommerce-MyAccount-content > :nth-child(2)').should('contain', 'Olá, leow.qa (não é leow.qa? Sair)')
     });
 
     it('Deve exibir uma mensagem de erro ao inserir usuário inválido', () => {
@@ -37,7 +37,7 @@ describe('Funcionalidade: Login', () => {
         cy.get('#username').type(perfil.usuario)
         cy.get('#password').type(perfil.senha)
         cy.get('.woocommerce-form > .button').click()
-        cy.get('.woocommerce-MyAccount-content > :nth-child(2)').should('contain', 'Olá, leow.teste (não é leow.teste? Sair)')
+        cy.get('.woocommerce-MyAccount-content > :nth-child(2)').should('contain', 'Olá, leow.qa (não é leow.qa? Sair)')
     });
 
     it('Deve fazer login com sucesso - Usando Fixture', () => {
@@ -45,11 +45,11 @@ describe('Funcionalidade: Login', () => {
             cy.get('#username').type(dados.usuario, {log: false})
             cy.get('#password').type(dados.senha, {log: false})
             cy.get('.woocommerce-form > .button').click()
-            cy.get('.woocommerce-MyAccount-content > :nth-child(2)').should('contain', 'Olá, leow.teste (não é leow.teste? Sair)')
+            cy.get('.woocommerce-MyAccount-content > :nth-child(2)').should('contain', 'Olá, leow.qa (não é leow.qa? Sair)')
         })
     });
     it('Deve fazer login com sucesso - usando comandos customizados', () => {
         cy.login('leow.teste@teste.com.br', 'teste@123')
-        cy.get('.woocommerce-MyAccount-content > :nth-child(2)').should('contain', 'Olá, leow.teste (não é leow.teste? Sair)')
+        cy.get('.woocommerce-MyAccount-content > :nth-child(2)').should('contain', 'Olá, leow.qa (não é leow.qa? Sair)')
     });
 })
